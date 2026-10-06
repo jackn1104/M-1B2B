@@ -58,7 +58,7 @@ def predict(xyz: str | Path, method: str | None=None, basis: str | None=None,
 
     With no selection: MP2 D/T/Q/5 and CCSD(T) D/T/Q.
     CBS adds MP2 Q/5 and/or CCSD(T) T/Q estimates on this same geometry.
-    No HF energy or periodic boundaries. Pair contributions vanish for R_OO > 15 Angstrom.
+    Isolated clusters. Pair contributions vanish for R_OO > 15 Angstrom.
     """
     if not isinstance(threads,int) or isinstance(threads,bool) or threads<1:raise ValueError('threads must be a positive integer')
     try: methods=[METHODS[method.lower()]] if method else ['MP2','CCSD(T)']
