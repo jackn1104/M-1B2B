@@ -1,0 +1,97 @@
+"""Dependency-free Python interface to the shared high-performance C++ engine."""
+from __future__ import annotations
+import ctypes as ct
+from functools import lru_cache
+from pathlib import Path
+import math
+import os
+
+ROOT = Path(__file__).resolve().parents[1]
+BASES = ('aug-cc-pVDZ','aug-cc-pVTZ','aug-cc-pVQZ','aug-cc-pV5Z')
+TAGS = ('avdz','avtz','avqz','av5z')
+METHODS = {'mp2':'MP2','ccsd':'CCSD','t':'(T)','(t)':'(T)','ccsd(t)':'CCSD(T)','ccsd_t':'CCSD(T)'}
+FILES = {'MP2':'mp2','CCSD':'ccsd','(T)':'t','CCSD(T)':'ccsd_t'}
+KCAL = 627.5095
+
+def read_xyz(path: str | Path) -> list[float]:
+    """Read a single XYZ frame in Angstrom, with consecutive O H H waters."""
+    lines=Path(path).read_text().splitlines()
+    if len(lines)<2: raise ValueError('XYZ needs an atom count and a comment line')
+    try: n=int(lines[0])
+    except ValueError as e: raise ValueError('Invalid XYZ atom count') from e
+    if n<=0 or n%3 or n>3000000: raise ValueError('Atom count must be a positive multiple of 3 (maximum 3000000)')
+    if len(lines)<n+2 or any(s.strip() for s in lines[n+2:]): raise ValueError('Expected exactly one complete XYZ frame')
+    xyz=[]
+    for i,line in enumerate(lines[2:n+2]):
+        fields=line.split()
+        if len(fields)!=4 or fields[0]!=('O' if i%3==0 else 'H'):
+            raise ValueError(f'Atom {i+1}: expected element x y z in consecutive O H H order')
+        v=[float(x) for x in fields[1:]]
+        if not all(math.isfinite(x) for x in v):raise ValueError('Nonfinite coordinate')
+        xyz.extend(v)
+    return xyz
+
+@lru_cache(maxsize=1)
+def _engine():
+    folder=Path(os.environ.get('WATERCORR_BUILD',ROOT/'build'))
+    candidates=[folder/name for name in ('libwatercorr.so','libwatercorr.dylib','watercorr.dll')]
+    candidates += [folder/'Release'/'watercorr.dll']
+    path=next((p for p in candidates if p.is_file()),None)
+    if path is None:raise RuntimeError('Build the engine first: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release -j')
+    try:
+        lib=ct.CDLL(str(path))
+    except OSError as e:
+        raise RuntimeError('Cannot load native engine. Python and the compiled library must use the same CPU architecture. On Apple Silicon use native ARM Python, or rebuild for your Python architecture. Details: '+str(e)) from e
+    lib.watercorr_evaluate.argtypes=[ct.POINTER(ct.c_char_p),ct.c_int,ct.POINTER(ct.c_double),ct.c_int,ct.c_int,ct.POINTER(ct.c_double),ct.c_char_p,ct.c_int]
+    lib.watercorr_evaluate.restype=ct.c_int
+    return lib
+
+def extrapolate(low: float, high: float, x: int, y: int) -> float:
+    """Two-point inverse-cubic correlation CBS; inputs and output share units."""
+    if not 0<x<y or not all(math.isfinite(e) for e in (low,high)):
+        raise ValueError('Require finite energies and 0 < X < Y')
+    return (y**3*high-x**3*low)/(y**3-x**3)
+
+def predict(xyz: str | Path, method: str | None=None, basis: str | None=None,
+            *, cbs: bool=False, threads: int=1, models: str | Path | None=None) -> list[dict]:
+    """Predict correlation binding contributions (1B, 2B, total), in kcal/mol.
+
+    With no selection: MP2 D/T/Q/5 and CCSD(T) D/T/Q.
+    CBS adds MP2 Q/5 and/or CCSD(T) T/Q estimates on this same geometry.
+    No HF energy or periodic boundaries. Pair contributions vanish for R_OO > 15 Angstrom.
+    """
+    if not isinstance(threads,int) or isinstance(threads,bool) or threads<1:raise ValueError('threads must be a positive integer')
+    try: methods=[METHODS[method.lower()]] if method else ['MP2','CCSD(T)']
+    except KeyError as e:raise ValueError('Choose MP2, CCSD, (T), or CCSD(T)') from e
+    aliases={name.lower():i for i,name in enumerate(BASES)}
+    aliases.update({name:i for i,name in enumerate(TAGS)})
+    aliases.update({name:i for i,name in enumerate(('d','t','q','5'))})
+    try: selected=aliases[basis.lower()] if basis else None
+    except KeyError as e:raise ValueError('Choose aug-cc-pVDZ, aug-cc-pVTZ, aug-cc-pVQZ, or aug-cc-pV5Z') from e
+    requested=[];all_keys=[]
+    for m in methods:
+        count=4 if m=='MP2' else 3
+        if selected is not None and selected>=count:raise ValueError(f'{m}/{basis} is unavailable')
+        requested.extend((m,b) for b in range(count) if selected is None or b==selected)
+    all_keys=list(requested)
+    if cbs:
+        for m in methods:
+            if m not in ('MP2','CCSD(T)'):raise ValueError('CBS supports MP2 Q/5 and CCSD(T) T/Q')
+            for b in ((2,3) if m=='MP2' else (1,2)):
+                if (m,b) not in all_keys:all_keys.append((m,b))
+    directory=Path(models) if models else ROOT/'models'
+    paths=[str((directory/f'{FILES[m]}_{TAGS[b]}.bin').resolve()).encode() for m,b in all_keys]
+    coords=read_xyz(xyz)
+    data=(ct.c_double*len(coords))(*coords);output=(ct.c_double*(2*len(paths)))()
+    error=ct.create_string_buffer(2048)
+    status=_engine().watercorr_evaluate((ct.c_char_p*len(paths))(*paths),len(paths),data,len(coords)//3,threads,output,error,len(error))
+    if status:raise ValueError(error.value.decode())
+    energies={key:(output[2*i]*KCAL,output[2*i+1]*KCAL) for i,key in enumerate(all_keys)}
+    def row(m,b,values):return dict(method=m,basis=b,one_body=values[0],two_body=values[1],total=sum(values))
+    result=[row(m,BASES[b],energies[m,b]) for m,b in requested]
+    if cbs:
+        for m in methods:
+            x,y=(4,5) if m=='MP2' else (3,4)
+            low,high=energies[m,x-2],energies[m,y-2]
+            result.append(row(m,'CBS(Q/5)' if m=='MP2' else 'CBS(T/Q)',tuple(extrapolate(low[k],high[k],x,y) for k in range(2))))
+    return result

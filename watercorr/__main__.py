@@ -1,0 +1,23 @@
+import argparse
+import json
+from .api import predict
+
+def main():
+    p=argparse.ArgumentParser(description='M-1B2B: water correlation binding contribution, Delta E_corr_M-1B2B (kcal/mol). Not total binding energy.')
+    p.add_argument('xyz',help='One XYZ frame, Angstrom, consecutive O H H waters')
+    p.add_argument('--method',help='MP2, CCSD, (T), or CCSD(T); default MP2 and CCSD(T)')
+    p.add_argument('--basis',help='Full aug-cc-pVXZ name; default all available for the selected method')
+    p.add_argument('--cbs',action='store_true',help='Add MP2 Q/5 and/or CCSD(T) T/Q inverse-cubic CBS')
+    p.add_argument('--threads',type=int,default=1)
+    p.add_argument('--models',help='Alternative model directory')
+    p.add_argument('--json',action='store_true')
+    a=p.parse_args()
+    try: rows=predict(a.xyz,a.method,a.basis,cbs=a.cbs,threads=a.threads,models=a.models)
+    except (ValueError,RuntimeError,OSError) as e:p.exit(1,f'Error: {e}\n')
+    if a.json:print(json.dumps(dict(units='kcal/mol',quantity='correlation binding contribution, 1B+2B',results=rows),indent=2))
+    else:
+        print('Correlation binding contribution: Delta E_corr_M-1B2B [kcal/mol]')
+        print(f'{"Method":12}{"Basis":24}{"1B":>16}{"2B":>16}{"1B+2B":>16}')
+        for r in rows:print(f'{r["method"]:12}{r["basis"]:24}{r["one_body"]:16.6f}{r["two_body"]:16.6f}{r["total"]:16.6f}')
+
+if __name__=='__main__':main()

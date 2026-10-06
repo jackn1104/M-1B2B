@@ -1,0 +1,357 @@
+{
+  "format_version": 1,
+  "evaluation_policy": "Hard O-O cutoff: retain existing pair energy at R <= 15 Angstrom; zero for R > 15 Angstrom. Model binary tails remain unchanged.",
+  "models": [
+    {
+      "method": "mp2",
+      "basis": "avdz",
+      "file": "mp2_avdz.bin",
+      "sha256": "b0b4fe2405aa39c6a4d4e1a134e99416a68964d429abcdd521a1d3901bcb1ebc",
+      "reference_monomer_correlation_hartree": -0.220148364,
+      "flexibility_coefficients": [
+        1.78968252839,
+        1.172361084769
+      ],
+      "long_range": "anchored dipole tail, all pairs",
+      "monomer_domain": [
+        [
+          0.8,
+          1.2
+        ],
+        [
+          0.8,
+          1.2
+        ],
+        [
+          80.0,
+          120.0
+        ]
+      ],
+      "minimum_oo_angstrom": 2.5
+    },
+    {
+      "method": "mp2",
+      "basis": "avtz",
+      "file": "mp2_avtz.bin",
+      "sha256": "a333a8b771e722ed03c98af2e46864e3dec79943eb2a36af54ddf570d7900ebe",
+      "reference_monomer_correlation_hartree": -0.268710480503,
+      "flexibility_coefficients": [
+        2.051222666213,
+        0.99415170534
+      ],
+      "long_range": "anchored dipole tail, all pairs",
+      "monomer_domain": [
+        [
+          0.8,
+          1.2
+        ],
+        [
+          0.8,
+          1.2
+        ],
+        [
+          80.0,
+          120.0
+        ]
+      ],
+      "minimum_oo_angstrom": 2.5
+    },
+    {
+      "method": "mp2",
+      "basis": "avqz",
+      "file": "mp2_avqz.bin",
+      "sha256": "1ffb42df598db472e9d0aa2cbb6844f6ab402a22accc42dec3c94c8e9338c60f",
+      "reference_monomer_correlation_hartree": -0.2860557224,
+      "flexibility_coefficients": [
+        2.250880704665,
+        0.845812723647
+      ],
+      "long_range": "anchored dipole tail, all pairs",
+      "monomer_domain": [
+        [
+          0.8,
+          1.2
+        ],
+        [
+          0.8,
+          1.2
+        ],
+        [
+          80.0,
+          120.0
+        ]
+      ],
+      "minimum_oo_angstrom": 2.5
+    },
+    {
+      "method": "mp2",
+      "basis": "av5z",
+      "file": "mp2_av5z.bin",
+      "sha256": "340802f49ad702309a1884d6e5f27edbb6118f0ebf2b697ddd5287563bf90208",
+      "reference_monomer_correlation_hartree": -0.293004997,
+      "flexibility_coefficients": [
+        2.302933524707,
+        0.739378195729
+      ],
+      "long_range": "anchored dipole tail, all pairs",
+      "monomer_domain": [
+        [
+          0.8,
+          1.2
+        ],
+        [
+          0.8,
+          1.2
+        ],
+        [
+          80.0,
+          120.0
+        ]
+      ],
+      "minimum_oo_angstrom": 2.5
+    },
+    {
+      "method": "ccsd",
+      "basis": "avdz",
+      "file": "ccsd_avdz.bin",
+      "sha256": "81eae949500bf79ef3e7a86ffc1dd8e762aea7f27afe83e269fb881e929e3041",
+      "reference_monomer_correlation_hartree": -0.22791254810592979,
+      "flexibility_coefficients": [
+        0.3373792417567498,
+        -1.500975773927368
+      ],
+      "long_range": "anchored dipole tail, all pairs",
+      "monomer_domain": [
+        [
+          0.8,
+          1.2
+        ],
+        [
+          0.8,
+          1.2
+        ],
+        [
+          80.0,
+          120.0
+        ]
+      ],
+      "minimum_oo_angstrom": 2.5
+    },
+    {
+      "method": "ccsd",
+      "basis": "avtz",
+      "file": "ccsd_avtz.bin",
+      "sha256": "bcfa9817c674025b3a2980524f2e1e0e8d1882b2f372b6cef7955346302e8222",
+      "reference_monomer_correlation_hartree": -0.2733858143275232,
+      "flexibility_coefficients": [
+        0.812520774934741,
+        -1.4517942244476763
+      ],
+      "long_range": "anchored dipole tail, all pairs",
+      "monomer_domain": [
+        [
+          0.8,
+          1.2
+        ],
+        [
+          0.8,
+          1.2
+        ],
+        [
+          80.0,
+          120.0
+        ]
+      ],
+      "minimum_oo_angstrom": 2.5
+    },
+    {
+      "method": "ccsd",
+      "basis": "avqz",
+      "file": "ccsd_avqz.bin",
+      "sha256": "aa7f21d26b2a1d96308e703c269e930037f5f702cba0e6e1ede32757d2c12c0e",
+      "reference_monomer_correlation_hartree": -0.2883371612484027,
+      "flexibility_coefficients": [
+        1.0302819620468184,
+        -1.611575681641496
+      ],
+      "long_range": "anchored dipole tail, all pairs",
+      "monomer_domain": [
+        [
+          0.8,
+          1.2
+        ],
+        [
+          0.8,
+          1.2
+        ],
+        [
+          80.0,
+          120.0
+        ]
+      ],
+      "minimum_oo_angstrom": 2.5
+    },
+    {
+      "method": "t",
+      "basis": "avdz",
+      "file": "t_avdz.bin",
+      "sha256": "60043d89a26693cd517986498f12ce0b4f4bd3798297f829e13445239d863798",
+      "reference_monomer_correlation_hartree": -0.005279170512554965,
+      "flexibility_coefficients": [
+        3.194782722130429,
+        2.4193789799444114
+      ],
+      "long_range": "anchored dipole tail, all pairs",
+      "monomer_domain": [
+        [
+          0.8,
+          1.2
+        ],
+        [
+          0.8,
+          1.2
+        ],
+        [
+          80.0,
+          120.0
+        ]
+      ],
+      "minimum_oo_angstrom": 2.5
+    },
+    {
+      "method": "t",
+      "basis": "avtz",
+      "file": "t_avtz.bin",
+      "sha256": "f7ea0fbefab1a12498d66af8bc4c42dfcdc7bcb21cb69531dbc3d2ff539cc9ce",
+      "reference_monomer_correlation_hartree": -0.008670664860815882,
+      "flexibility_coefficients": [
+        3.4655830685588094,
+        1.3839695491891073
+      ],
+      "long_range": "anchored dipole tail, all pairs",
+      "monomer_domain": [
+        [
+          0.8,
+          1.2
+        ],
+        [
+          0.8,
+          1.2
+        ],
+        [
+          80.0,
+          120.0
+        ]
+      ],
+      "minimum_oo_angstrom": 2.5
+    },
+    {
+      "method": "t",
+      "basis": "avqz",
+      "file": "t_avqz.bin",
+      "sha256": "d76b0a93f724139b9db60583fb178c919a0b58f0d90b93f8874165955cda076c",
+      "reference_monomer_correlation_hartree": -0.009386794804763088,
+      "flexibility_coefficients": [
+        3.378298643557971,
+        0.865809834922782
+      ],
+      "long_range": "anchored dipole tail, all pairs",
+      "monomer_domain": [
+        [
+          0.8,
+          1.2
+        ],
+        [
+          0.8,
+          1.2
+        ],
+        [
+          80.0,
+          120.0
+        ]
+      ],
+      "minimum_oo_angstrom": 2.5
+    },
+    {
+      "method": "ccsd_t",
+      "basis": "avdz",
+      "file": "ccsd_t_avdz.bin",
+      "sha256": "d778c7f4b4eb48d2046c313fc30da0f1e27727cc2f42956cf1b4ef5cc113c09b",
+      "reference_monomer_correlation_hartree": -0.23319171861808496,
+      "flexibility_coefficients": [
+        0.856810395910378,
+        -0.8285914551844099
+      ],
+      "long_range": "anchored dipole tail, all pairs",
+      "monomer_domain": [
+        [
+          0.8,
+          1.2
+        ],
+        [
+          0.8,
+          1.2
+        ],
+        [
+          80.0,
+          120.0
+        ]
+      ],
+      "minimum_oo_angstrom": 2.5
+    },
+    {
+      "method": "ccsd_t",
+      "basis": "avtz",
+      "file": "ccsd_t_avtz.bin",
+      "sha256": "a8789b657bc268c510b3ec4f6017524b4348880f9e3ab47390499f8cf25524a1",
+      "reference_monomer_correlation_hartree": -0.28205647918851984,
+      "flexibility_coefficients": [
+        1.2429536370470213,
+        -0.9992184788047568
+      ],
+      "long_range": "anchored dipole tail, all pairs",
+      "monomer_domain": [
+        [
+          0.8,
+          1.2
+        ],
+        [
+          0.8,
+          1.2
+        ],
+        [
+          80.0,
+          120.0
+        ]
+      ],
+      "minimum_oo_angstrom": 2.5
+    },
+    {
+      "method": "ccsd_t",
+      "basis": "avqz",
+      "file": "ccsd_t_avqz.bin",
+      "sha256": "f87d72d8d733d3a41e235f1d99de4b6428e122b142fdb627c588f894151d7cef",
+      "reference_monomer_correlation_hartree": -0.29772395605316604,
+      "flexibility_coefficients": [
+        1.420839900142356,
+        -1.2184956601526926
+      ],
+      "long_range": "anchored dipole tail, all pairs",
+      "monomer_domain": [
+        [
+          0.8,
+          1.2
+        ],
+        [
+          0.8,
+          1.2
+        ],
+        [
+          80.0,
+          120.0
+        ]
+      ],
+      "minimum_oo_angstrom": 2.5
+    }
+  ]
+}

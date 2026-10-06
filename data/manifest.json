@@ -1,0 +1,969 @@
+{
+  "method_name": "M-1B2B",
+  "grids": [
+    {
+      "file": "data/grids/w1_cor_md_new.csv.gz",
+      "original_sha256": "2404c10a81215f42020b90647c748bafff19697121bdd46218d0b8161802761a",
+      "sha256": "bc95620e946f6ff67dbcc9dcd8b278361ed0b790435919b222fbf4293967f23f",
+      "rows": 35840,
+      "columns": [
+        "r1",
+        "r2",
+        "a1",
+        "E"
+      ],
+      "shape": [
+        32,
+        32,
+        35
+      ],
+      "csv_binary_max_abs_hartree": 0.0
+    },
+    {
+      "file": "data/grids/w2_cor_md_dense78_hitd.csv.gz",
+      "original_sha256": "050205f4a66f5df409ee926b25c45545b0f3d26d6d3ba4c4734d5085db678eb2",
+      "sha256": "64134a51bdd28d81cf74ad6ec12ef6d17f82145eec407e36ffac76197c90f555",
+      "rows": 56550,
+      "columns": [
+        "ro",
+        "theta_d",
+        "phi_d",
+        "E"
+      ],
+      "shape": [
+        78,
+        29,
+        25
+      ],
+      "csv_binary_max_abs_hartree": 0.0
+    },
+    {
+      "file": "data/grids/w2_cor_md_6d_12shell.csv.gz",
+      "original_sha256": "ac351db1bcb38094329c810c398af9a9969c013bfbb978da021689379e0082b8",
+      "sha256": "3329731d04aba9abd0c9bd216ad431dd84829a35db67487ed3d914eb6408884e",
+      "rows": 88200,
+      "columns": [
+        "ro",
+        "theta_d",
+        "theta_a",
+        "phi_d",
+        "chi_d",
+        "chi_a",
+        "E"
+      ],
+      "shape": [
+        12,
+        7,
+        6,
+        7,
+        5,
+        5
+      ],
+      "csv_binary_max_abs_hartree": null
+    },
+    {
+      "file": "data/grids/w1_cor_mt_new.csv.gz",
+      "original_sha256": "685418e5f693af1adff572dd315a74c61eea17666f7e53a78330a7deaadb8882",
+      "sha256": "67cbf051ef63f90fb351e899a14018f6cec25dcd76d784051b963272c2b81699",
+      "rows": 35840,
+      "columns": [
+        "r1",
+        "r2",
+        "a1",
+        "E"
+      ],
+      "shape": [
+        32,
+        32,
+        35
+      ],
+      "csv_binary_max_abs_hartree": 0.0
+    },
+    {
+      "file": "data/grids/w2_cor_mt_dense78_hitd.csv.gz",
+      "original_sha256": "a2ba9325d62480e34d6805646ea3744995dc9c1da454b653802342055790ae68",
+      "sha256": "c95c67c7adef76747f806b9a61d015f3ee855c2bd7ce1d47526dce8ba7fca797",
+      "rows": 56550,
+      "columns": [
+        "ro",
+        "theta_d",
+        "phi_d",
+        "E"
+      ],
+      "shape": [
+        78,
+        29,
+        25
+      ],
+      "csv_binary_max_abs_hartree": 0.0
+    },
+    {
+      "file": "data/grids/w2_cor_mt_6d_12shell.csv.gz",
+      "original_sha256": "74fcc281a23abc3ceb630c0ed3a61d7bd9d5d86c5f1531f4d7f30bc464167e2f",
+      "sha256": "6c0b671b1b33815f3fd458abb4eec7ea30c1f5fb0df9d0473f5afc26a95617e2",
+      "rows": 88200,
+      "columns": [
+        "ro",
+        "theta_d",
+        "theta_a",
+        "phi_d",
+        "chi_d",
+        "chi_a",
+        "E"
+      ],
+      "shape": [
+        12,
+        7,
+        6,
+        7,
+        5,
+        5
+      ],
+      "csv_binary_max_abs_hartree": null
+    },
+    {
+      "file": "data/grids/w1_cor_mq_new.csv.gz",
+      "original_sha256": "8019bbc4822e84580fb8a97523c36d9d0855e3df8038226eb56f5419f6d84b8d",
+      "sha256": "57bf49be3f9ed75c67b1001831f7a00b8cbfc6f6ca829e225ec8bc23fd0229ac",
+      "rows": 35840,
+      "columns": [
+        "r1",
+        "r2",
+        "a1",
+        "E"
+      ],
+      "shape": [
+        32,
+        32,
+        35
+      ],
+      "csv_binary_max_abs_hartree": 0.0
+    },
+    {
+      "file": "data/grids/w2_cor_mq_dense78_hitd.csv.gz",
+      "original_sha256": "2759bd671e187f365419b765b83a1628737a8f345d70689c084ef2d0beb5cdd7",
+      "sha256": "7e76cdfd0521e087e9b3ab8ccb1625068f81f756f15090195932480e8fde549a",
+      "rows": 56550,
+      "columns": [
+        "ro",
+        "theta_d",
+        "phi_d",
+        "E"
+      ],
+      "shape": [
+        78,
+        29,
+        25
+      ],
+      "csv_binary_max_abs_hartree": 0.0
+    },
+    {
+      "file": "data/grids/w2_cor_mq_6d_12shell.csv.gz",
+      "original_sha256": "2e1773439b52a90ffc9bd677eb267c58e18a847da18dad3a87448af42a5a9baf",
+      "sha256": "ac5d2f53310d8a1a4790337ff47d17230c556aabdc713ff923a2d196955ae7e2",
+      "rows": 88200,
+      "columns": [
+        "ro",
+        "theta_d",
+        "theta_a",
+        "phi_d",
+        "chi_d",
+        "chi_a",
+        "E"
+      ],
+      "shape": [
+        12,
+        7,
+        6,
+        7,
+        5,
+        5
+      ],
+      "csv_binary_max_abs_hartree": null
+    },
+    {
+      "file": "data/grids/w1_cor_m5_new.csv.gz",
+      "original_sha256": "5c501cf5ab7e90f5a076a715c418fc5395dee19c1dcb0dab55907df6764efed6",
+      "sha256": "d884a94d2eb7a9ae7a34aafa91113200ba6ca2dc5d5032af7d601ff62fe65af1",
+      "rows": 35840,
+      "columns": [
+        "r1",
+        "r2",
+        "a1",
+        "E"
+      ],
+      "shape": [
+        32,
+        32,
+        35
+      ],
+      "csv_binary_max_abs_hartree": 0.0
+    },
+    {
+      "file": "data/grids/w2_cor_m5_dense78_hitd.csv.gz",
+      "original_sha256": "90d8e01e7ae5da4841a31ae7db5fbb905d63affb14844ee75522ed3597505e34",
+      "sha256": "2171480896cb6bf8d7aa618fe04594a6cb153547678ab30e37e7001f07986238",
+      "rows": 56550,
+      "columns": [
+        "ro",
+        "theta_d",
+        "phi_d",
+        "E"
+      ],
+      "shape": [
+        78,
+        29,
+        25
+      ],
+      "csv_binary_max_abs_hartree": 0.0
+    },
+    {
+      "file": "data/grids/w2_cor_m5_6d_12shell.csv.gz",
+      "original_sha256": "65fb92e04facb4e061564ce0b8d7b26ce6a5fc7d9990b9754761f39eb7812bf3",
+      "sha256": "0c2420964f67bb574c85a176a5208f7936cc823788ccdf5e18ddb7e038e33a7f",
+      "rows": 88200,
+      "columns": [
+        "ro",
+        "theta_d",
+        "theta_a",
+        "phi_d",
+        "chi_d",
+        "chi_a",
+        "E"
+      ],
+      "shape": [
+        12,
+        7,
+        6,
+        7,
+        5,
+        5
+      ],
+      "csv_binary_max_abs_hartree": null
+    },
+    {
+      "file": "data/grids/w1_ccsd_md_new.csv.gz",
+      "original_sha256": "c90dc90da464638d2d68770ccf4d0765092ab4e95a2e926007423d06c5d5d832",
+      "sha256": "fe1f2d9e617a315f0fa2b88ffe3eac4a36716256e525c7a3b917b2e20ed8c45d",
+      "rows": 35840,
+      "columns": [
+        "r1",
+        "r2",
+        "a1",
+        "E"
+      ],
+      "shape": [
+        32,
+        32,
+        35
+      ],
+      "csv_binary_max_abs_hartree": 0.0
+    },
+    {
+      "file": "data/grids/w2_ccsd_md_dense78_hitd.csv.gz",
+      "original_sha256": "52752aba1b178a40e1fdb20cea893b16d90b02cb3d26b0838b684b150265ac2b",
+      "sha256": "8e1c075ad2bd109432d5bf5536409976b73fed06eb3ea8bb5eedf542796daeed",
+      "rows": 56550,
+      "columns": [
+        "ro",
+        "theta_d",
+        "phi_d",
+        "E"
+      ],
+      "shape": [
+        78,
+        29,
+        25
+      ],
+      "csv_binary_max_abs_hartree": 0.0
+    },
+    {
+      "file": "data/grids/w2_ccsd_md_6d_12shell.csv.gz",
+      "original_sha256": "06032fa5f0101ef51b64575e4201d542fc0bf727796e48c0921278d8e4248a47",
+      "sha256": "e18fac20edc794023fa748b5c8b79a91e285f19e3a89d3e5a7c814fa9d906719",
+      "rows": 88200,
+      "columns": [
+        "ro",
+        "theta_d",
+        "theta_a",
+        "phi_d",
+        "chi_d",
+        "chi_a",
+        "E"
+      ],
+      "shape": [
+        12,
+        7,
+        6,
+        7,
+        5,
+        5
+      ],
+      "csv_binary_max_abs_hartree": null
+    },
+    {
+      "file": "data/grids/w1_ccsd_mt_new.csv.gz",
+      "original_sha256": "90b4dfa7fbd8cac071185c3252194d31eba98cd174172094e85b34bfa8cf2e8d",
+      "sha256": "a8bb56e3cb0925b4dafc032ab2653580cc93571c6edab14df13265dbab36e2b9",
+      "rows": 35840,
+      "columns": [
+        "r1",
+        "r2",
+        "a1",
+        "E"
+      ],
+      "shape": [
+        32,
+        32,
+        35
+      ],
+      "csv_binary_max_abs_hartree": 0.0
+    },
+    {
+      "file": "data/grids/w2_ccsd_mt_dense78_hitd.csv.gz",
+      "original_sha256": "f8fa6394fdcaf985d458f10148fa13d3993566449299ce2ae80cb6deb54430b7",
+      "sha256": "6c8e5715eca2c7bb4345702b474e91a928c1ebe0c1b751802a0e899843ceff91",
+      "rows": 56550,
+      "columns": [
+        "ro",
+        "theta_d",
+        "phi_d",
+        "E"
+      ],
+      "shape": [
+        78,
+        29,
+        25
+      ],
+      "csv_binary_max_abs_hartree": 0.0
+    },
+    {
+      "file": "data/grids/w2_ccsd_mt_6d_12shell.csv.gz",
+      "original_sha256": "6efb193db9ab97d74fb9283f4dae9379be7136c3de7389186efcff40c42bf90d",
+      "sha256": "d46f67b56ca1ec15dd42a14dfa96cffc5702a9bc68e7ace2c6dd6cc89011f8a0",
+      "rows": 88200,
+      "columns": [
+        "ro",
+        "theta_d",
+        "theta_a",
+        "phi_d",
+        "chi_d",
+        "chi_a",
+        "E"
+      ],
+      "shape": [
+        12,
+        7,
+        6,
+        7,
+        5,
+        5
+      ],
+      "csv_binary_max_abs_hartree": null
+    },
+    {
+      "file": "data/grids/w1_ccsd_mq_new.csv.gz",
+      "original_sha256": "2e68a491616a9a18c6123817ccbf16757c04a1999bcedaec1bb0c6177f51b091",
+      "sha256": "d6d8a871d1b09dcd90f4faa03299d06679a37156d4fb571757f7a949f657de9a",
+      "rows": 35840,
+      "columns": [
+        "r1",
+        "r2",
+        "a1",
+        "E"
+      ],
+      "shape": [
+        32,
+        32,
+        35
+      ],
+      "csv_binary_max_abs_hartree": 0.0
+    },
+    {
+      "file": "data/grids/w2_ccsd_mq_dense78_hitd.csv.gz",
+      "original_sha256": "ba5ea304a2ecd84646ef45dfa15988adb5a186166b9ca5d8c6fbffd310f07287",
+      "sha256": "993e624c0b1860606ceb7eff8be5d3daa152dce54ccb99b696b22015b357313b",
+      "rows": 56550,
+      "columns": [
+        "ro",
+        "theta_d",
+        "phi_d",
+        "E"
+      ],
+      "shape": [
+        78,
+        29,
+        25
+      ],
+      "csv_binary_max_abs_hartree": 0.0
+    },
+    {
+      "file": "data/grids/w2_ccsd_mq_6d_12shell.csv.gz",
+      "original_sha256": "3e0670f33873c01c44e2a207188dd7e14c911ab602bfa68bf65e53a4ec0197cc",
+      "sha256": "6ec188c660a600e3bf8d11a161ccc9660f8cbc12844c68fe7e2b43efddbf4773",
+      "rows": 88200,
+      "columns": [
+        "ro",
+        "theta_d",
+        "theta_a",
+        "phi_d",
+        "chi_d",
+        "chi_a",
+        "E"
+      ],
+      "shape": [
+        12,
+        7,
+        6,
+        7,
+        5,
+        5
+      ],
+      "csv_binary_max_abs_hartree": null
+    },
+    {
+      "file": "data/grids/w1_t_md_new.csv.gz",
+      "original_sha256": "1e3eb48b279e4b26f2e5b3bd02e646904732bf802b2ef8f371ea1db017ced89d",
+      "sha256": "bae598e15c42a5285ac2a93dd4e5be36e9d0fae99ad8d0872b61c54449201203",
+      "rows": 35840,
+      "columns": [
+        "r1",
+        "r2",
+        "a1",
+        "E"
+      ],
+      "shape": [
+        32,
+        32,
+        35
+      ],
+      "csv_binary_max_abs_hartree": 0.0
+    },
+    {
+      "file": "data/grids/w2_t_md_dense78_hitd.csv.gz",
+      "original_sha256": "f3c87a53df8288acd95c510e6c796c7e00787b448b439cf0e61f163a627ab64b",
+      "sha256": "180d0b8809bfdd8f1fbd55e0f4d4385c2bb7a86504504846de7abe9d6254f35e",
+      "rows": 56550,
+      "columns": [
+        "ro",
+        "theta_d",
+        "phi_d",
+        "E"
+      ],
+      "shape": [
+        78,
+        29,
+        25
+      ],
+      "csv_binary_max_abs_hartree": 0.0
+    },
+    {
+      "file": "data/grids/w2_t_md_6d_12shell.csv.gz",
+      "original_sha256": "05dee65e410753437ff9a9afa26a13f9ea3bbc6e4ecc9b7e04c6e2241a663633",
+      "sha256": "c4b0c348d977f1118bb1e87b96f4495ffc07e76b6f855616aa415fe7b38e2bbe",
+      "rows": 88200,
+      "columns": [
+        "ro",
+        "theta_d",
+        "theta_a",
+        "phi_d",
+        "chi_d",
+        "chi_a",
+        "E"
+      ],
+      "shape": [
+        12,
+        7,
+        6,
+        7,
+        5,
+        5
+      ],
+      "csv_binary_max_abs_hartree": null
+    },
+    {
+      "file": "data/grids/w1_t_mt_new.csv.gz",
+      "original_sha256": "18b63f6565ace960484c90b0859cd73aab66aa389f0036b940823aa9207ad8a5",
+      "sha256": "9f1628f9583a38c3d1f912a929619c22563e13cbdbf29bf98593388b833545e7",
+      "rows": 35840,
+      "columns": [
+        "r1",
+        "r2",
+        "a1",
+        "E"
+      ],
+      "shape": [
+        32,
+        32,
+        35
+      ],
+      "csv_binary_max_abs_hartree": 0.0
+    },
+    {
+      "file": "data/grids/w2_t_mt_dense78_hitd.csv.gz",
+      "original_sha256": "a6945650833e4729eacc3f6bde1c7d5359d867bd92010776ae41f3e5f0c9847a",
+      "sha256": "91c52d59c15e12deda5747921df161ad35858c21536a62063e83837884d01846",
+      "rows": 56550,
+      "columns": [
+        "ro",
+        "theta_d",
+        "phi_d",
+        "E"
+      ],
+      "shape": [
+        78,
+        29,
+        25
+      ],
+      "csv_binary_max_abs_hartree": 0.0
+    },
+    {
+      "file": "data/grids/w2_t_mt_6d_12shell.csv.gz",
+      "original_sha256": "116af5198b05a98daed0cf122657c5aa3b4bd2c6a6a9db2a3aa8a2f520dc2418",
+      "sha256": "74d9572e823a2d7f2f51ea83c5f9acf15926e97a5e9fcb7fde6c723aec40fbbb",
+      "rows": 88200,
+      "columns": [
+        "ro",
+        "theta_d",
+        "theta_a",
+        "phi_d",
+        "chi_d",
+        "chi_a",
+        "E"
+      ],
+      "shape": [
+        12,
+        7,
+        6,
+        7,
+        5,
+        5
+      ],
+      "csv_binary_max_abs_hartree": null
+    },
+    {
+      "file": "data/grids/w1_t_mq_new.csv.gz",
+      "original_sha256": "498f6c359e154f798f115be8e4ce1242608146956482bdfc0409e727789a0f82",
+      "sha256": "702fd2a96829780d8ce953fee55ad76e6d854f6d2fa7cb50d45ad9c1f4e1f5e8",
+      "rows": 35840,
+      "columns": [
+        "r1",
+        "r2",
+        "a1",
+        "E"
+      ],
+      "shape": [
+        32,
+        32,
+        35
+      ],
+      "csv_binary_max_abs_hartree": 0.0
+    },
+    {
+      "file": "data/grids/w2_t_mq_dense78_hitd.csv.gz",
+      "original_sha256": "18046739deaa43c0e69c30d4e45e23ee4d7832fad250a11b1d861152b5a169b2",
+      "sha256": "aa06df466801582484066b60dd7c4e242c5a73e59fcecba851cbec78fd3ee6f8",
+      "rows": 56550,
+      "columns": [
+        "ro",
+        "theta_d",
+        "phi_d",
+        "E"
+      ],
+      "shape": [
+        78,
+        29,
+        25
+      ],
+      "csv_binary_max_abs_hartree": 0.0
+    },
+    {
+      "file": "data/grids/w2_t_mq_6d_12shell.csv.gz",
+      "original_sha256": "ce3ed4f2d245e619abd167f28bbe630cc97655a7374885db3d8f787658d7e9a2",
+      "sha256": "05f4598f41b589cd80901fdaabc82b9c4085ff40776b9b1c508e140bf6908375",
+      "rows": 88200,
+      "columns": [
+        "ro",
+        "theta_d",
+        "theta_a",
+        "phi_d",
+        "chi_d",
+        "chi_a",
+        "E"
+      ],
+      "shape": [
+        12,
+        7,
+        6,
+        7,
+        5,
+        5
+      ],
+      "csv_binary_max_abs_hartree": null
+    },
+    {
+      "file": "data/grids/w1_ccsdt_md_new.csv.gz",
+      "original_sha256": "a6ef91ee49865bc1175fd7e8a611379db6c1bf5835f9ed68e506d231f1997cc7",
+      "sha256": "42f0986e2b8db26a0b870d9e4115299cbb9a8756ebe08807081a76981b7c2f0e",
+      "rows": 35840,
+      "columns": [
+        "r1",
+        "r2",
+        "a1",
+        "E"
+      ],
+      "shape": [
+        32,
+        32,
+        35
+      ],
+      "csv_binary_max_abs_hartree": 0.0
+    },
+    {
+      "file": "data/grids/w2_ccsdt_md_dense78_hitd.csv.gz",
+      "original_sha256": "9b8c69492be15158f1f8d6741955ac8651e7740cccc0e6e96413f29200bf7c02",
+      "sha256": "8748b5c8cfda887dce4c76a600d59178ce488000a7bacc378f8e82c95b6225f7",
+      "rows": 56550,
+      "columns": [
+        "ro",
+        "theta_d",
+        "phi_d",
+        "E"
+      ],
+      "shape": [
+        78,
+        29,
+        25
+      ],
+      "csv_binary_max_abs_hartree": 0.0
+    },
+    {
+      "file": "data/grids/w2_ccsdt_md_6d_12shell.csv.gz",
+      "original_sha256": "fafd2f262a9b16aa925ecbfb9430e58c17aac99c86ceda1b2cada1541b669438",
+      "sha256": "1f01198da0a2e3029956813bf08f765f39eb2718994698c3262d3f8bff1eaa79",
+      "rows": 88200,
+      "columns": [
+        "ro",
+        "theta_d",
+        "theta_a",
+        "phi_d",
+        "chi_d",
+        "chi_a",
+        "E"
+      ],
+      "shape": [
+        12,
+        7,
+        6,
+        7,
+        5,
+        5
+      ],
+      "csv_binary_max_abs_hartree": null
+    },
+    {
+      "file": "data/grids/w1_ccsdt_mt_new.csv.gz",
+      "original_sha256": "72237be032f9fc131e3a9219455c246e04c461ea3f7da76d804b2995cfec9721",
+      "sha256": "b6ffb9f5466c74f2d4b357f111433460aa21a825e863fa349790ee25ed0477dd",
+      "rows": 35840,
+      "columns": [
+        "r1",
+        "r2",
+        "a1",
+        "E"
+      ],
+      "shape": [
+        32,
+        32,
+        35
+      ],
+      "csv_binary_max_abs_hartree": 0.0
+    },
+    {
+      "file": "data/grids/w2_ccsdt_mt_dense78_hitd.csv.gz",
+      "original_sha256": "fc9ac50d837daef1eb27269c95882c5a0aad78822b1c62380576811459e91de8",
+      "sha256": "b0bc10ccfe0804f55ddb759e1870e86f27acbeae59785d650eaf94901dcd496c",
+      "rows": 56550,
+      "columns": [
+        "ro",
+        "theta_d",
+        "phi_d",
+        "E"
+      ],
+      "shape": [
+        78,
+        29,
+        25
+      ],
+      "csv_binary_max_abs_hartree": 0.0
+    },
+    {
+      "file": "data/grids/w2_ccsdt_mt_6d_12shell.csv.gz",
+      "original_sha256": "4b9a2f717d7336311fd26936e855c2b25294eb5508ac0c4311ee6fb993e781b1",
+      "sha256": "eee8d6c69fe624138281fd7ee0bfc7275aeafb3929d0d7fb8f5f02513ad56a41",
+      "rows": 88200,
+      "columns": [
+        "ro",
+        "theta_d",
+        "theta_a",
+        "phi_d",
+        "chi_d",
+        "chi_a",
+        "E"
+      ],
+      "shape": [
+        12,
+        7,
+        6,
+        7,
+        5,
+        5
+      ],
+      "csv_binary_max_abs_hartree": null
+    },
+    {
+      "file": "data/grids/w1_ccsdt_mq_new.csv.gz",
+      "original_sha256": "c8b5b273e118e851e31230dd116306f604d7c1acad524e9f2677c671104c2338",
+      "sha256": "c4995fb464c1ee52da0df268b7cd2038482a6b3bee11923f1b2c56dc2b9298fa",
+      "rows": 35840,
+      "columns": [
+        "r1",
+        "r2",
+        "a1",
+        "E"
+      ],
+      "shape": [
+        32,
+        32,
+        35
+      ],
+      "csv_binary_max_abs_hartree": 0.0
+    },
+    {
+      "file": "data/grids/w2_ccsdt_mq_dense78_hitd.csv.gz",
+      "original_sha256": "2c450747518899bbea878622b5c0dfcb7e4fe254551619a300e8c0b225f8bbd0",
+      "sha256": "67f28ae68d6af6a78ba4b98b7ab3c63bfb4b49eb3abe8f010434dd5a62fe82f0",
+      "rows": 56550,
+      "columns": [
+        "ro",
+        "theta_d",
+        "phi_d",
+        "E"
+      ],
+      "shape": [
+        78,
+        29,
+        25
+      ],
+      "csv_binary_max_abs_hartree": 0.0
+    },
+    {
+      "file": "data/grids/w2_ccsdt_mq_6d_12shell.csv.gz",
+      "original_sha256": "7bd4456e9a29f22f7f82b694814efceec7cb2b323132b17296f469e889114868",
+      "sha256": "442112a1eedcf6fb366e5e5b0069b93d1c99b5f0caaf27a1c3e570df5e134fab",
+      "rows": 88200,
+      "columns": [
+        "ro",
+        "theta_d",
+        "theta_a",
+        "phi_d",
+        "chi_d",
+        "chi_a",
+        "E"
+      ],
+      "shape": [
+        12,
+        7,
+        6,
+        7,
+        5,
+        5
+      ],
+      "csv_binary_max_abs_hartree": null
+    }
+  ],
+  "model_inputs": [
+    {
+      "method": "mp2",
+      "basis": "avdz",
+      "model": "models/mp2_avdz.bin",
+      "grids": [
+        "data/grids/w1_cor_md_new.csv.gz",
+        "data/grids/w2_cor_md_dense78_hitd.csv.gz",
+        "data/grids/w2_cor_md_6d_12shell.csv.gz"
+      ],
+      "coefficients": [
+        1.78968252839,
+        1.172361084769
+      ]
+    },
+    {
+      "method": "mp2",
+      "basis": "avtz",
+      "model": "models/mp2_avtz.bin",
+      "grids": [
+        "data/grids/w1_cor_mt_new.csv.gz",
+        "data/grids/w2_cor_mt_dense78_hitd.csv.gz",
+        "data/grids/w2_cor_mt_6d_12shell.csv.gz"
+      ],
+      "coefficients": [
+        2.051222666213,
+        0.99415170534
+      ]
+    },
+    {
+      "method": "mp2",
+      "basis": "avqz",
+      "model": "models/mp2_avqz.bin",
+      "grids": [
+        "data/grids/w1_cor_mq_new.csv.gz",
+        "data/grids/w2_cor_mq_dense78_hitd.csv.gz",
+        "data/grids/w2_cor_mq_6d_12shell.csv.gz"
+      ],
+      "coefficients": [
+        2.250880704665,
+        0.845812723647
+      ]
+    },
+    {
+      "method": "mp2",
+      "basis": "av5z",
+      "model": "models/mp2_av5z.bin",
+      "grids": [
+        "data/grids/w1_cor_m5_new.csv.gz",
+        "data/grids/w2_cor_m5_dense78_hitd.csv.gz",
+        "data/grids/w2_cor_m5_6d_12shell.csv.gz"
+      ],
+      "coefficients": [
+        2.302933524707,
+        0.739378195729
+      ]
+    },
+    {
+      "method": "ccsd",
+      "basis": "avdz",
+      "model": "models/ccsd_avdz.bin",
+      "grids": [
+        "data/grids/w1_ccsd_md_new.csv.gz",
+        "data/grids/w2_ccsd_md_dense78_hitd.csv.gz",
+        "data/grids/w2_ccsd_md_6d_12shell.csv.gz"
+      ],
+      "coefficients": [
+        0.3373792417567498,
+        -1.500975773927368
+      ]
+    },
+    {
+      "method": "ccsd",
+      "basis": "avtz",
+      "model": "models/ccsd_avtz.bin",
+      "grids": [
+        "data/grids/w1_ccsd_mt_new.csv.gz",
+        "data/grids/w2_ccsd_mt_dense78_hitd.csv.gz",
+        "data/grids/w2_ccsd_mt_6d_12shell.csv.gz"
+      ],
+      "coefficients": [
+        0.812520774934741,
+        -1.4517942244476763
+      ]
+    },
+    {
+      "method": "ccsd",
+      "basis": "avqz",
+      "model": "models/ccsd_avqz.bin",
+      "grids": [
+        "data/grids/w1_ccsd_mq_new.csv.gz",
+        "data/grids/w2_ccsd_mq_dense78_hitd.csv.gz",
+        "data/grids/w2_ccsd_mq_6d_12shell.csv.gz"
+      ],
+      "coefficients": [
+        1.0302819620468184,
+        -1.611575681641496
+      ]
+    },
+    {
+      "method": "t",
+      "basis": "avdz",
+      "model": "models/t_avdz.bin",
+      "grids": [
+        "data/grids/w1_t_md_new.csv.gz",
+        "data/grids/w2_t_md_dense78_hitd.csv.gz",
+        "data/grids/w2_t_md_6d_12shell.csv.gz"
+      ],
+      "coefficients": [
+        3.194782722130429,
+        2.4193789799444114
+      ]
+    },
+    {
+      "method": "t",
+      "basis": "avtz",
+      "model": "models/t_avtz.bin",
+      "grids": [
+        "data/grids/w1_t_mt_new.csv.gz",
+        "data/grids/w2_t_mt_dense78_hitd.csv.gz",
+        "data/grids/w2_t_mt_6d_12shell.csv.gz"
+      ],
+      "coefficients": [
+        3.4655830685588094,
+        1.3839695491891073
+      ]
+    },
+    {
+      "method": "t",
+      "basis": "avqz",
+      "model": "models/t_avqz.bin",
+      "grids": [
+        "data/grids/w1_t_mq_new.csv.gz",
+        "data/grids/w2_t_mq_dense78_hitd.csv.gz",
+        "data/grids/w2_t_mq_6d_12shell.csv.gz"
+      ],
+      "coefficients": [
+        3.378298643557971,
+        0.865809834922782
+      ]
+    },
+    {
+      "method": "ccsd_t",
+      "basis": "avdz",
+      "model": "models/ccsd_t_avdz.bin",
+      "grids": [
+        "data/grids/w1_ccsdt_md_new.csv.gz",
+        "data/grids/w2_ccsdt_md_dense78_hitd.csv.gz",
+        "data/grids/w2_ccsdt_md_6d_12shell.csv.gz"
+      ],
+      "coefficients": [
+        0.856810395910378,
+        -0.8285914551844099
+      ]
+    },
+    {
+      "method": "ccsd_t",
+      "basis": "avtz",
+      "model": "models/ccsd_t_avtz.bin",
+      "grids": [
+        "data/grids/w1_ccsdt_mt_new.csv.gz",
+        "data/grids/w2_ccsdt_mt_dense78_hitd.csv.gz",
+        "data/grids/w2_ccsdt_mt_6d_12shell.csv.gz"
+      ],
+      "coefficients": [
+        1.2429536370470213,
+        -0.9992184788047568
+      ]
+    },
+    {
+      "method": "ccsd_t",
+      "basis": "avqz",
+      "model": "models/ccsd_t_avqz.bin",
+      "grids": [
+        "data/grids/w1_ccsdt_mq_new.csv.gz",
+        "data/grids/w2_ccsdt_mq_dense78_hitd.csv.gz",
+        "data/grids/w2_ccsdt_mq_6d_12shell.csv.gz"
+      ],
+      "coefficients": [
+        1.420839900142356,
+        -1.2184956601526926
+      ]
+    }
+  ]
+}
