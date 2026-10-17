@@ -1,66 +1,79 @@
 # M-1B2B
 
-Python and C++ evaluation of the **one-body + two-body correlation contribution
-to water-cluster binding energy** from an XYZ file.
-
-$$
-\Delta E^{\mathrm{corr}}_{\mathrm{M-1B2B}}
-=\sum_i\Delta E_i^{\mathrm{corr},1B}
-+\sum_{i<j}\Delta E_{ij}^{\mathrm{corr},2B}.
-$$
+Calculate the one-body and two-body correlation contributions to water-cluster
+binding energies from an XYZ file, using precomputed grids. Python and C++
+interfaces share the same engine.
 
 | Method | Basis sets |
 |---|---|
 | MP2 | aug-cc-pVDZ, aug-cc-pVTZ, aug-cc-pVQZ, aug-cc-pV5Z |
 | CCSD, (T), CCSD(T) | aug-cc-pVDZ, aug-cc-pVTZ, aug-cc-pVQZ |
 
-## Build and run
+## Quick start
 
-Requires CMake 3.16+, C++17, and Python 3.10+ for the Python interface.
-No third-party Python packages are needed. OpenMP is optional.
+Requires CMake 3.16+, a C++17 compiler, and Python 3.10+ for the Python interface.
+No third-party Python packages are needed; OpenMP is optional.
 
 ```bash
+git clone https://github.com/jackn1104/M-1B2B.git
+cd M-1B2B
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release -j
-python3 -m watercorr examples/dimer.xyz
-./build/m-1b2b examples/dimer.xyz
+python3 -m watercorr examples/dimer.xyz --method MP2 --basis aug-cc-pVTZ
 ```
 
-Input: one XYZ frame in angstrom, with consecutive O H H waters.
-Output: 1B, 2B, and their sum in kcal/mol.
-Default: all MP2 and CCSD(T) basis sets listed above.
+The example gives **1B = -0.629047**, **2B = -1.525841**, and
+**1B+2B = -2.154888 kcal/mol**. These are correlation contributions, not total
+binding energies. Input must be a single XYZ frame in angstrom, ordered O H H
+for each water. Run Python commands from this directory.
+
+The C++ command accepts the same options:
 
 ```bash
-python3 -m watercorr examples/dimer.xyz --method MP2 --basis aug-cc-pVQZ
-./build/m-1b2b examples/dimer.xyz --method 'CCSD(T)' --basis aug-cc-pVTZ
-python3 -m watercorr examples/cluster_102.xyz --cbs --threads 4 --json
+./build/m-1b2b examples/cluster_102.xyz --method 'CCSD(T)' --basis Q --threads 4 --json
 ```
 
-`--cbs` adds inverse-cubic correlation extrapolation: Q/5 for MP2 and T/Q
-for CCSD(T), evaluated on the supplied geometry.
+Without method or basis selection, both MP2 and CCSD(T) are evaluated at all
+available basis sets. On Windows, use `build/Release/m-1b2b.exe`.
+
+## CBS and optional ATM
+
+`--cbs` adds a two-point inverse-cubic extrapolation of the **correlation binding
+contribution**: Q/5 for MP2 and T/Q for CCSD(T), on the supplied geometry.
+It does not implement the paper's full CBS2 protocol, separate electronic-energy
+and optimized-monomer extrapolations, or the estimated CCSD(T)/5Z construction.
+
+`--atm` adds a separate, geometry- and basis-dependent three-body dispersion
+correction. It is **off by default**. D/T/Q use their respective response grids;
+5Z and CBS use ATM(Q), added once without extrapolating ATM. MP2+ATM is a
+diagnostic comparison, not a canonical MP2 prediction.
+
+```bash
+python3 -m watercorr examples/ring_trimer.xyz --method 'CCSD(T)' --cbs --atm --json
+```
+
+With ATM enabled, `total` still means 1B+2B; `atm` and `total_with_atm` report the
+additional correction and sum. ATM is undamped and includes every distinct
+trimer: its cost grows cubically with cluster size. See [ATM details](ATM.md).
 
 ## Python API
 
 ```python
 from watercorr import predict
-rows = predict("examples/dimer.xyz", method="MP2", basis="aug-cc-pVTZ")
-print(rows[0]["total"])  # correlation binding contribution, kcal/mol
+rows = predict("examples/ring_trimer.xyz", method="CCSD(T)", basis="Q", atm=True)
+print(rows[0]["total_with_atm"])  # kcal/mol
 ```
 
-For C++ embedding, see `cpp/watercorr.hpp`; native API energies are in hartree.
-Keep `models/` beside the source package; use `--models PATH` if needed.
-Python and the native library must use the same CPU architecture.
-On Windows, the executable is `build/Release/m-1b2b.exe`.
+For C++ embedding, see `cpp/watercorr.hpp` (native energies in hartree).
+Keep `models/` with the package, or set `--models PATH`. The `.bin` files are
+ready-to-use binary grid models. Python and the library must use the same CPU
+architecture.
 
-## Contents
+Isolated-cluster energies only; pair correlation is zero beyond 15 Å (hard
+cutoff). Coordinates outside the supported monomer domains are rejected.
+No forces are provided.
 
-- `models/`: 13 ready-to-use models.
-- `data/grids/`: 39 compressed source grids.
-- `examples/`: dimer, trimer, and 102-water XYZ files.
-- [Model](MODEL.md) · [Grid format](data/README.md) · [Validation](VALIDATION.md).
-
-Isolated-cluster energies only. Pair contributions are zero beyond 15 Å
-(hard cutoff). These are correlation contributions, not total binding energies.
+[Model](MODEL.md) · [Source grids](data/README.md) · [Validation](VALIDATION.md)
 
 ```bash
 python3 -m unittest discover -s tests -v

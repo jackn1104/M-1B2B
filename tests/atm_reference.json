@@ -1,0 +1,56 @@
+[
+  {
+    "example": "dimer",
+    "basis": "avdz",
+    "atm": 0.0,
+    "xyz_sha256": "f319444af45a6c38c7bca2e9841de21a71571401bb014d0cb8fa79992b403bb1"
+  },
+  {
+    "example": "ring_trimer",
+    "basis": "avdz",
+    "atm": 0.059265550253228085,
+    "xyz_sha256": "ded60c6a2b9bc78aa80f810e18233aa7cb6819b18e09fb286652ad0666970665"
+  },
+  {
+    "example": "cluster_102",
+    "basis": "avdz",
+    "atm": 13.156276570736358,
+    "xyz_sha256": "047830444076f73594a6284e86b047444a54ae5ad2b6440af839e9cc024553e9"
+  },
+  {
+    "example": "dimer",
+    "basis": "avtz",
+    "atm": 0.0,
+    "xyz_sha256": "f319444af45a6c38c7bca2e9841de21a71571401bb014d0cb8fa79992b403bb1"
+  },
+  {
+    "example": "ring_trimer",
+    "basis": "avtz",
+    "atm": 0.06446206131003275,
+    "xyz_sha256": "ded60c6a2b9bc78aa80f810e18233aa7cb6819b18e09fb286652ad0666970665"
+  },
+  {
+    "example": "cluster_102",
+    "basis": "avtz",
+    "atm": 14.311494767136969,
+    "xyz_sha256": "047830444076f73594a6284e86b047444a54ae5ad2b6440af839e9cc024553e9"
+  },
+  {
+    "example": "dimer",
+    "basis": "avqz",
+    "atm": 0.0,
+    "xyz_sha256": "f319444af45a6c38c7bca2e9841de21a71571401bb014d0cb8fa79992b403bb1"
+  },
+  {
+    "example": "ring_trimer",
+    "basis": "avqz",
+    "atm": 0.06615207128076368,
+    "xyz_sha256": "ded60c6a2b9bc78aa80f810e18233aa7cb6819b18e09fb286652ad0666970665"
+  },
+  {
+    "example": "cluster_102",
+    "basis": "avqz",
+    "atm": 14.69084062856477,
+    "xyz_sha256": "047830444076f73594a6284e86b047444a54ae5ad2b6440af839e9cc024553e9"
+  }
+]

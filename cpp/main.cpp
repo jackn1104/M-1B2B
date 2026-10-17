@@ -6,6 +6,7 @@
 #include <stdexcept>
 #include <cmath>
 #include <cctype>
+#include <map>
 
 static const std::vector<std::string> bases={"aug-cc-pVDZ","aug-cc-pVTZ","aug-cc-pVQZ","aug-cc-pV5Z"};
 static const std::vector<std::string> tags={"avdz","avtz","avqz","av5z"};
@@ -14,11 +15,12 @@ int main(int argc,char** argv) {
  try {
     std::string xyz,method,basis;
     std::filesystem::path root=std::filesystem::absolute(argv[0]).parent_path().parent_path()/"models";
-    bool cbs=false,json=false;int threads=1;
+    bool cbs=false,json=false,with_atm=false;int threads=1;
     for(int i=1;i<argc;++i){std::string a=argv[i];
         if(a=="--help"||a=="-h"){
-            std::cout<<"M-1B2B\nUsage: m-1b2b water.xyz [--method MP2|CCSD|\"(T)\"|\"CCSD(T)\"] [--basis aug-cc-pVTZ] [--cbs] [--threads N] [--json] [--models DIR]\nDefault: MP2 D/T/Q/5 and CCSD(T) D/T/Q. Correlation binding contributions only, kcal/mol.\n";return 0;}
+            std::cout<<"M-1B2B\nUsage: m-1b2b water.xyz [--method MP2|CCSD|\"(T)\"|\"CCSD(T)\"] [--basis aug-cc-pVTZ] [--cbs] [--atm] [--threads N] [--json] [--models DIR]\nDefault: MP2 D/T/Q/5 and CCSD(T) D/T/Q. Correlation binding contributions only, kcal/mol.\n--cbs: binding-correlation inverse-cubic extrapolation, MP2 Q/5 or CCSD(T) T/Q.\n--atm: optional undamped ATM; Q response at 5Z and CBS, no ATM extrapolation. MP2+ATM is diagnostic.\n";return 0;}
         if(a=="--cbs")cbs=true;
+        else if(a=="--atm")with_atm=true;
         else if(a=="--json")json=true;
         else if(a=="--method"||a=="--basis"||a=="--threads"||a=="--models"){
             if(++i==argc)throw std::runtime_error("Missing value for "+a);
@@ -33,6 +35,7 @@ int main(int argc,char** argv) {
     int bi=-1;
     if(!basis.empty()){for(int i=0;i<4;++i)if(basis==lower(bases[i])||basis==tags[i]||basis==std::vector<std::string>{"d","t","q","5"}[i])bi=i;if(bi<0)throw std::runtime_error("Unknown basis");}
     std::vector<std::string> methods=method.empty()?std::vector<std::string>{"mp2","ccsd(t)"}:std::vector<std::string>{method};
+    if(with_atm && (method=="ccsd" || method=="(t)"))throw std::runtime_error("ATM supports MP2 (diagnostic) or CCSD(T), not separate CCSD or (T) components");
     std::vector<std::string> paths,labels,blabels,keys;
     std::vector<bool> show;
     auto add=[&](std::string m,int b,bool visible){
@@ -48,14 +51,40 @@ int main(int argc,char** argv) {
         for(int b=0;b<count;++b)if(bi<0||b==bi)add(m,b,true);
         if(cbs){if(m!="mp2"&&m!="ccsd(t)")throw std::runtime_error("CBS option supports MP2 Q/5 and CCSD(T) T/Q");add(m,m=="mp2"?2:1,false);add(m,m=="mp2"?3:2,false);}
     }
-    auto energies=watercorr::evaluate(paths,watercorr::read_xyz(xyz),threads);
+    auto coords=watercorr::read_xyz(xyz);
+    auto energies=watercorr::evaluate(paths,coords,threads);
+    std::map<int,double> atm_values;
+    // Evaluate before emitting output, so invalid ATM data cannot leave partial JSON.
+    if(with_atm) {
+        for(size_t i=0;i<paths.size();++i) if(show[i]) {
+            int b=std::min(2,static_cast<int>(std::find(bases.begin(),bases.end(),blabels[i])-bases.begin()));
+            if(!atm_values.count(b)) atm_values[b]=watercorr::atm((root/"atm"/(tags[b]+".dat")).string(),coords,threads)*watercorr::atm_hartree_to_kcal;
+        }
+        if(cbs && !atm_values.count(2)) atm_values[2]=watercorr::atm((root/"atm"/"avqz.dat").string(),coords,threads)*watercorr::atm_hartree_to_kcal;
+    }
     bool first=true;
     if(json)std::cout<<"{\"units\":\"kcal/mol\",\"quantity\":\"correlation binding contribution, 1B+2B\",\"results\":[";
-    else std::cout<<"Correlation binding contribution: Delta E_corr_M-1B2B [kcal/mol]\n"<<std::left<<std::setw(12)<<"Method"<<std::setw(24)<<"Basis"<<std::right<<std::setw(16)<<"1B"<<std::setw(16)<<"2B"<<std::setw(16)<<"1B+2B"<<"\n";
+    else {
+        std::cout<<"Correlation binding contribution: Delta E_corr_M-1B2B [kcal/mol]\n";
+        if(with_atm)std::cout<<"Optional ATM: Q response at 5Z and CBS; MP2+ATM is diagnostic.\n";
+        std::cout<<std::left<<std::setw(12)<<"Method"<<std::setw(24)<<"Basis"<<std::right<<std::setw(16)<<"1B"<<std::setw(16)<<"2B"<<std::setw(16)<<"1B+2B";
+        if(with_atm)std::cout<<std::setw(16)<<"ATM"<<std::setw(16)<<"1B+2B+ATM";
+        std::cout<<"\n";
+    }
     auto emit=[&](const std::string& m,const std::string& b,double one,double two){
         one*=watercorr::hartree_to_kcal;two*=watercorr::hartree_to_kcal;
-        if(json){if(!first)std::cout<<",";first=false;std::cout<<std::setprecision(15)<<"{\"method\":\""<<m<<"\",\"basis\":\""<<b<<"\",\"one_body\":"<<one<<",\"two_body\":"<<two<<",\"total\":"<<one+two<<"}";}
-        else std::cout<<std::left<<std::setw(12)<<m<<std::setw(24)<<b<<std::right<<std::fixed<<std::setprecision(6)<<std::setw(16)<<one<<std::setw(16)<<two<<std::setw(16)<<one+two<<"\n";
+        int ab=std::min(2,static_cast<int>(std::find(bases.begin(),bases.end(),b)-bases.begin()));
+        double at=with_atm?atm_values.at(ab):0.;
+        if(json){
+            if(!first)std::cout<<",";first=false;
+            std::cout<<std::setprecision(15)<<"{\"method\":\""<<m<<"\",\"basis\":\""<<b<<"\",\"one_body\":"<<one<<",\"two_body\":"<<two<<",\"total\":"<<one+two;
+            if(with_atm)std::cout<<",\"atm\":"<<at<<",\"atm_basis\":\""<<bases[ab]<<"\",\"total_with_atm\":"<<one+two+at;
+            std::cout<<"}";
+        }else {
+            std::cout<<std::left<<std::setw(12)<<m<<std::setw(24)<<b<<std::right<<std::fixed<<std::setprecision(6)<<std::setw(16)<<one<<std::setw(16)<<two<<std::setw(16)<<one+two;
+            if(with_atm)std::cout<<std::setw(16)<<at<<std::setw(16)<<one+two+at;
+            std::cout<<"\n";
+        }
     };
     for(size_t i=0;i<paths.size();++i)if(show[i])emit(labels[i],blabels[i],energies[i].one_body,energies[i].two_body);
     if(cbs)for(auto m:methods){int x=m=="mp2"?4:3,y=x+1;

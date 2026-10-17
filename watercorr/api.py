@@ -53,16 +53,21 @@ def extrapolate(low: float, high: float, x: int, y: int) -> float:
     return (y**3*high-x**3*low)/(y**3-x**3)
 
 def predict(xyz: str | Path, method: str | None=None, basis: str | None=None,
-            *, cbs: bool=False, threads: int=1, models: str | Path | None=None) -> list[dict]:
+            *, cbs: bool=False, threads: int=1, models: str | Path | None=None,
+            atm: bool=False) -> list[dict]:
     """Predict correlation binding contributions (1B, 2B, total), in kcal/mol.
 
     With no selection: MP2 D/T/Q/5 and CCSD(T) D/T/Q.
     CBS adds MP2 Q/5 and/or CCSD(T) T/Q estimates on this same geometry.
     Isolated clusters. Pair contributions vanish for R_OO > 15 Angstrom.
+    Optional ATM is returned separately; total remains 1B+2B. Q response is
+    reused at 5Z and held fixed for CBS. MP2+ATM is a diagnostic, not MP2.
     """
     if not isinstance(threads,int) or isinstance(threads,bool) or threads<1:raise ValueError('threads must be a positive integer')
     try: methods=[METHODS[method.lower()]] if method else ['MP2','CCSD(T)']
     except KeyError as e:raise ValueError('Choose MP2, CCSD, (T), or CCSD(T)') from e
+    if atm and any(m not in ('MP2','CCSD(T)') for m in methods):
+        raise ValueError('ATM is available with MP2 (diagnostic) or CCSD(T), not separate CCSD or (T) components')
     aliases={name.lower():i for i,name in enumerate(BASES)}
     aliases.update({name:i for i,name in enumerate(TAGS)})
     aliases.update({name:i for i,name in enumerate(('d','t','q','5'))})
@@ -94,4 +99,18 @@ def predict(xyz: str | Path, method: str | None=None, basis: str | None=None,
             x,y=(4,5) if m=='MP2' else (3,4)
             low,high=energies[m,x-2],energies[m,y-2]
             result.append(row(m,'CBS(Q/5)' if m=='MP2' else 'CBS(T/Q)',tuple(extrapolate(low[k],high[k],x,y) for k in range(2))))
+    if atm:
+        lib=_engine()
+        lib.watercorr_atm.argtypes=[ct.c_char_p,ct.POINTER(ct.c_double),ct.c_int,ct.c_int,ct.POINTER(ct.c_double),ct.c_char_p,ct.c_int]
+        lib.watercorr_atm.restype=ct.c_int
+        cache={}
+        for r in result:
+            b=2 if r['basis'].startswith('CBS') else min(BASES.index(r['basis']),2)
+            if b not in cache:
+                value=ct.c_double()
+                path=str((directory/'atm'/f'{TAGS[b]}.dat').resolve()).encode()
+                status=lib.watercorr_atm(path,data,len(coords)//3,threads,ct.byref(value),error,len(error))
+                if status:raise ValueError(error.value.decode())
+                cache[b]=value.value*627.5094740631
+            r.update(atm=cache[b],atm_basis=BASES[b],total_with_atm=r['total']+cache[b])
     return result

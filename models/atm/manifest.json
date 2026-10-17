@@ -1,0 +1,61 @@
+{
+  "format": "M1B2B_ATM_V1",
+  "grids": [
+    {
+      "file": "avdz.dat",
+      "sha256": "c1361b6e72da1a6ce3534338cb9ea8ce32096adc01ad9cbd8537c599e02ba253",
+      "source": "avdz_molecular_alpha_iw.npy",
+      "source_sha256": "e0f8e27542d68240788936bba0d834e49b1d28ef8551de242ec31c5ee35b2e85"
+    },
+    {
+      "file": "avtz.dat",
+      "sha256": "689e4bab174435c25ae158815d970f6e73836fc1c41358e3182b1054057aa5d1",
+      "source": "avtz_molecular_alpha_iw.npy",
+      "source_sha256": "5dbe5e79229eb042186895b9a39c4f0d27854ec0dcdfb88d88a011a7f76e6d94"
+    },
+    {
+      "file": "avqz.dat",
+      "sha256": "3e8d31e7b95aeb3b76b34607b1e77430a46ee1dedf03e8564bb1948867a4f51e",
+      "source": "avqz_molecular_alpha_iw.npy",
+      "source_sha256": "db99dc4d97a9a1d0077200503fbc256b765457c7c8efc15782e4f0fe3403d205"
+    }
+  ],
+  "source_campaign": "rhf43190_ccsdt_geometry_c9_cbs_20260929_v3",
+  "response": "Molecular isotropic response from summed localized dipole traces; HF response, not method-specific correlated response",
+  "axes": {
+    "angle_degrees": [
+      60,
+      5,
+      18
+    ],
+    "mean_OH_angstrom": [
+      0.81,
+      0.05,
+      9
+    ],
+    "absolute_OH_difference_angstrom": [
+      0,
+      0.04,
+      11
+    ]
+  },
+  "order": "C-order angle, mean OH, absolute OH difference, frequency; 1782 nodes x 10 dynamic frequencies",
+  "interpolation": "trilinear; out-of-domain rejected; static response omitted",
+  "quadrature": "10-point Gauss-Legendre; omega=0.5*(1+t)/(1-t); stored weights include Jacobian but not 3/pi",
+  "units": {
+    "response": "bohr^3",
+    "C9": "hartree bohr^9",
+    "energy": "hartree"
+  },
+  "damping": null,
+  "cutoff": null,
+  "bohr_angstrom": 0.529177210903,
+  "hartree_to_kcal_mol": 627.5094740631,
+  "five_z": "Q response reused; no independent 5Z response",
+  "cbs": "Q ATM added once; not extrapolated",
+  "caveats": [
+    "Existing Q response includes a cc-pVQZ proxy at w_13_00_04; preserved to reproduce paper results.",
+    "No new response-grid fit or frequency-convergence validation.",
+    "Undamped ATM is not a complete short-range three-body correlation model."
+  ]
+}
