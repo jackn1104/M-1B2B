@@ -54,7 +54,8 @@ def extrapolate(low: float, high: float, x: int, y: int) -> float:
 
 def predict(xyz: str | Path, method: str | None=None, basis: str | None=None,
             *, cbs: bool=False, threads: int=1, models: str | Path | None=None,
-            atm: bool=False) -> list[dict]:
+            atm: bool=False, cbs_cc_q5: bool=False,
+            five_xyz: str | Path | None=None) -> list[dict]:
     """Predict correlation binding contributions (1B, 2B, total), in kcal/mol.
 
     With no selection: MP2 D/T/Q/5 and CCSD(T) D/T/Q.
@@ -62,10 +63,16 @@ def predict(xyz: str | Path, method: str | None=None, basis: str | None=None,
     Isolated clusters. Pair contributions vanish for R_OO > 15 Angstrom.
     Optional ATM is returned separately; total remains 1B+2B. Q response is
     reused at 5Z and held fixed for CBS. MP2+ATM is a diagnostic, not MP2.
+    cbs_cc_q5 adds the paper's CCSD(T) Q/estimated-5 correlation limit,
+    with canonical optimized monomer references. Optional five_xyz supplies
+    its 5Z geometry; otherwise both use xyz. Not a full total-energy CBS.
     """
     if not isinstance(threads,int) or isinstance(threads,bool) or threads<1:raise ValueError('threads must be a positive integer')
     try: methods=[METHODS[method.lower()]] if method else ['MP2','CCSD(T)']
     except KeyError as e:raise ValueError('Choose MP2, CCSD, (T), or CCSD(T)') from e
+    if cbs_cc_q5 and cbs:raise ValueError('Choose --cbs or --cbs-cc-q5, not both')
+    if cbs_cc_q5 and 'CCSD(T)' not in methods:raise ValueError('--cbs-cc-q5 requires CCSD(T) among the selected methods')
+    if five_xyz is not None and not cbs_cc_q5:raise ValueError('--five-xyz requires --cbs-cc-q5')
     if atm and any(m not in ('MP2','CCSD(T)') for m in methods):
         raise ValueError('ATM is available with MP2 (diagnostic) or CCSD(T), not separate CCSD or (T) components')
     aliases={name.lower():i for i,name in enumerate(BASES)}
@@ -99,6 +106,26 @@ def predict(xyz: str | Path, method: str | None=None, basis: str | None=None,
             x,y=(4,5) if m=='MP2' else (3,4)
             low,high=energies[m,x-2],energies[m,y-2]
             result.append(row(m,'CBS(Q/5)' if m=='MP2' else 'CBS(T/Q)',tuple(extrapolate(low[k],high[k],x,y) for k in range(2))))
+    if cbs_cc_q5:
+        coords5=read_xyz(five_xyz) if five_xyz is not None else coords
+        if len(coords5)!=len(coords):raise ValueError('Q and 5 geometries must contain the same number of waters')
+        data5=(ct.c_double*len(coords5))(*coords5)
+        lib=_engine()
+        lib.watercorr_cbs_cc_q5.argtypes=[ct.c_char_p,ct.POINTER(ct.c_double),ct.POINTER(ct.c_double),ct.c_int,ct.c_int,ct.POINTER(ct.c_double),ct.c_char_p,ct.c_int]
+        lib.watercorr_cbs_cc_q5.restype=ct.c_int
+        values=(ct.c_double*16)()
+        status=lib.watercorr_cbs_cc_q5(str(directory.resolve()).encode(),data,data5,len(coords)//3,threads,values,error,len(error))
+        if status:raise ValueError(error.value.decode())
+        names=('cluster_Q_Eh','cluster_5_estimated_Eh','cluster_CBS_Eh',
+               'monomer_Q_Eh','monomer_5_Eh','monomer_CBS_Eh',
+               'cc_binding_Q_on_5_geometry_Eh','mp2_binding_Q_on_5_geometry_Eh',
+               'mp2_binding_5_on_5_geometry_Eh','cc_binding_5_estimated_Eh',
+               'native_cc_Q_reference_Eh','native_mp2_Q_reference_Eh','native_mp2_5_reference_Eh')
+        result.append(dict(method='CCSD(T)',basis='CBS(Q/5-estimated)',
+                           one_body=values[0]*627.5094740631,two_body=values[1]*627.5094740631,
+                           total=values[2]*627.5094740631,estimated=True,
+                           same_geometry=coords5==coords,
+                           correlation_details=dict(zip(names,values[3:]))))
     if atm:
         lib=_engine()
         lib.watercorr_atm.argtypes=[ct.c_char_p,ct.POINTER(ct.c_double),ct.c_int,ct.c_int,ct.POINTER(ct.c_double),ct.c_char_p,ct.c_int]

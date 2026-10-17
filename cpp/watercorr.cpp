@@ -17,6 +17,8 @@ static std::shared_ptr<const Model> model(const std::string& path) {
     cache[path]=m; return m;
 }
 
+double monomer_reference(const std::string& path) { return model(path)->eref; }
+
 std::vector<double> read_xyz(const std::string& path) {
     std::ifstream f(path); if(!f) throw std::runtime_error("Cannot open XYZ: "+path);
     std::string line, extra; long long n=0;

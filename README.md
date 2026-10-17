@@ -43,6 +43,19 @@ contribution**: Q/5 for MP2 and T/Q for CCSD(T), on the supplied geometry.
 It does not implement the paper's full CBS2 protocol, separate electronic-energy
 and optimized-monomer extrapolations, or the estimated CCSD(T)/5Z construction.
 
+Use **`--cbs-cc-q5`** instead for the paper's **CCSD(T) Q/estimated-5 correlation
+CBS**. It uses the same-geometry MP2 binding-correlation increment, canonical
+optimized monomer references, and separate electronic cluster/monomer
+extrapolations. It adds a labeled estimate without changing finite-basis rows.
+
+```bash
+python3 -m watercorr examples/cluster_102.xyz --method 'CCSD(T)' --basis Q --cbs-cc-q5 --atm --json
+```
+
+Both bases use the supplied XYZ unless `--five-xyz geometry5.xyz` is given.
+This is still **correlation only**, not a total binding energy. Do not combine
+the two CBS flags. [Equations and references](CBS.md).
+
 `--atm` adds a separate, geometry- and basis-dependent three-body dispersion
 correction. It is **off by default**. D/T/Q use their respective response grids;
 5Z and CBS use ATM(Q), added once without extrapolating ATM. MP2+ATM is a
